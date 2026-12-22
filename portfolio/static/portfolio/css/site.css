@@ -185,6 +185,7 @@ strong { color: var(--accent); font-weight: 730; }
 .hero::before {
     background: url('../img/stars.png'), linear-gradient(var(--bg), var(--horizon) 78%);
     opacity: var(--stars);
+    mask-image: linear-gradient(black 88%, transparent);
 }
 .hero::after, .footer::after {
     top: auto;
@@ -193,9 +194,23 @@ strong { color: var(--accent); font-weight: 730; }
     image-rendering: pixelated;
     mask-image: linear-gradient(transparent, black 33%);
 }
+.hero::after {
+    mask-image: linear-gradient(transparent, black 33%, black 79%, rgb(0 0 0 / 86%) 85%, rgb(0 0 0 / 35%) 93%, rgb(0 0 0 / 6%) 98%, transparent);
+}
 [data-theme="dark"] :is(.hero, .footer)::after { opacity: .88; }
 .topbar { position: relative; z-index: 1; }
-#work { padding-top: clamp(3rem, 6vw, 5rem); }
+#work { position: relative; padding-top: clamp(2.5rem, 5vw, 4rem); }
+#work::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -5rem 0 auto;
+    height: 16rem;
+    background: radial-gradient(ellipse at 50% 30%, var(--glow), transparent 68%);
+    mask-image: linear-gradient(transparent, black 32%, transparent);
+    pointer-events: none;
+}
+.section h2::after { content: "."; color: var(--accent); }
 .hero-text { flex: 1 1 460px; max-width: 40rem; min-width: 0; display: flex; flex-direction: column; }
 
 .display {
@@ -403,10 +418,11 @@ strong { color: var(--accent); font-weight: 730; }
 }
 
 .card {
+    --inset: var(--space-card);
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
-    padding: var(--space-card);
+    padding: 0 var(--inset) var(--inset);
     border-radius: var(--radius-card);
     border: 1px solid var(--border);
     background: var(--surface);
@@ -414,6 +430,16 @@ strong { color: var(--accent); font-weight: 730; }
     transition: border-color .2s, transform .2s ease-out;
 }
 
+.scene {
+    display: block;
+    margin-inline: calc(-1 * var(--inset));
+    width: calc(100% + 2 * var(--inset));
+    height: auto;
+    image-rendering: pixelated;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    transition: filter .3s ease;
+}
+.card:is(:hover, :focus-within) .scene { filter: brightness(1.13); }
 .card:is(:hover, :focus-within) { border-color: var(--frame-edge); transform: translateY(-3px); }
 .card-head { display: flex; align-items: center; gap: 1rem; }
 .card-head > div:last-child { min-width: 0; }
@@ -534,9 +560,23 @@ strong { color: var(--accent); font-weight: 730; }
 }
 
 @media (max-width: 1040px) {
-    .cards { grid-template-columns: 1fr; }
     .hero .actions { gap: .75rem; }
     .btn { padding-inline: 1rem; font-size: 1rem; }
+}
+
+@media (min-width: 701px) and (max-width: 1040px) {
+    .cards { grid-template-columns: 1fr; }
+    .card { display: grid; grid-template-columns: 36% 1fr; gap: .75rem 1.5rem; padding: 0; }
+    .scene { grid-row: 1 / 4; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: var(--radius-card) 0 0 var(--radius-card); }
+    .scene[src*="beacon"] { object-position: 66% center; }
+    .card-head { margin-top: 1.4rem; }
+    .card > :not(.scene) { margin-right: 1.4rem; }
+    .card > a { margin-bottom: 1.4rem; }
+}
+
+@media (max-width: 700px) {
+    .cards { grid-template-columns: 1fr; }
+    .card { --inset: 1.2rem; }
 }
 
 @media (max-width: 850px) {
@@ -624,7 +664,7 @@ strong { color: var(--accent); font-weight: 730; }
     .hero .social { width: 2rem; }
 
     .nav > a { font-size: .93rem; }
-    .card { padding: 1.2rem; }
+
     .thumb { width: 3rem; height: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
