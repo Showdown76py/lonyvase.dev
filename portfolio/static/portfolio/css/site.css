@@ -25,6 +25,8 @@
     --frame: #282342;
     --frame-edge: #8371ae;
     --stars: 0.8;
+    --ambient-base: 0.13;
+    --ambient-peak: 0.4;
     --font-body: 'Satoshi', system-ui, sans-serif;
     --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
@@ -62,6 +64,8 @@
     --frame: #fffcff;
     --frame-edge: #a38acb;
     --stars: 0.46;
+    --ambient-base: 0.1;
+    --ambient-peak: 0.3;
 }
 
 * {
@@ -165,7 +169,7 @@ strong { color: var(--accent); font-weight: 730; }
     min-height: min(100svh - 6rem, 60rem);
     padding: 3rem 0 calc(var(--scene) * 0.81);
 }
-.hero::before, .hero::after {
+.hero::before, .hero::after, .ambient {
     content: "";
     position: absolute;
     inset: -7rem auto 0 50%;
@@ -173,6 +177,10 @@ strong { color: var(--accent); font-weight: 730; }
     width: 100vw;
     z-index: -1;
     pointer-events: none;
+}
+.ambient {
+    height: calc(100% + 7rem);
+    mask-image: linear-gradient(black 45%, transparent 76%);
 }
 .hero::before {
     background: url('../img/stars.png'), linear-gradient(var(--bg), var(--horizon) 78%);
