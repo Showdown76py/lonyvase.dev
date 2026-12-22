@@ -14,7 +14,7 @@
 </script>
 {% endblock %}
 {% block body %}
-<div class="shell">
+<div class="shell" id="top">
 <div class="page">
 
 <header class="topbar">
@@ -35,7 +35,7 @@
 </header>
 
 <main>
-<section id="top" class="hero" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h">
     <canvas class="ambient" aria-hidden="true"></canvas>
     <div class="hero-text">
         <h1 id="hero-h" class="display">Lony <span class="accent">Vase</span></h1>
@@ -121,43 +121,41 @@
 </section>
 
 <section class="section section-gap" aria-labelledby="focus-h">
-    <div class="rule-head">
-        <h2 id="focus-h">{% translate "What I work on" %}</h2>
-        <div class="rule" aria-hidden="true"></div>
+    <h2 class="display-2" id="focus-h">{% translate "What I work on" %}</h2>
+
+    <div class="focus">
+        <article>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" width="32" height="32"><path d="M7 1h2v1h3v1h3v6h-1v2h-1v1h-1v1h-2v1H9v1H7v-1H6v-1H4v-1H3v-1H2V9H1V3h3V2h3z M7 4H5v1H3v4h1v2h2v1h2V4z"/></svg>
+            <h3>{% translate "Security" %}</h3>
+            <p>{% translate "CTF challenges, binary reverse engineering, and WebAssembly modules instrumented live in the browser." %}</p>
+            <p class="tools">{% translate "Reverse engineering, WebAssembly" %}</p>
+        </article>
+        <article>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" width="32" height="32"><path d="M7 0h2v3h4v1h2v9h-2v1H3v-1H1V4h2V3h4z M3 5v7h10V5z M5 7h2v3H5z M9 7h2v3H9z"/></svg>
+            <h3>{% translate "AI tooling" %}</h3>
+            <p>{% translate "MCP servers that give language models safe access to real infrastructure while maintaining security." %}</p>
+            <p class="tools">MCP, LLM APIs, Flask</p>
+        </article>
+        <article>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" width="32" height="32"><path d="M1 1h14v6H1z M3 3v2h6V3z M11 3v2h2V3z M1 9h14v6H1z M3 11v2h6v-2z M11 11v2h2v-2z"/></svg>
+            <h3>{% translate "Infrastructure" %}</h3>
+            <p>{% translate "A two-node Proxmox cluster managed by me and a friend: CTs, VMs, Docker containers, GPU passthrough, Cloudflare tunnels, reverse proxy..." %}</p>
+            <p class="tools">Linux, Docker, Proxmox, {% translate "networking" %}</p>
+        </article>
+        <article>
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd" width="32" height="32"><path d="M0 1h11v8H6v1H5v1H4v1H2V9H0z M2 3v4h7V3z M12 5h4v8h-2v2h-2v-1h-1v-1H7v-2h7V7h-2z"/></svg>
+            <h3>{% translate "Languages" %}</h3>
+            <p>{% translate "French (native) and English (C1)." %}</p>
+            <p class="tools">Python, Git</p>
+        </article>
     </div>
-    <table class="focus">
-        <tbody>
-        <tr>
-            <th scope="row">{% translate "Security" %}</th>
-            <td class="muted">{% translate "CTF challenges, binary reverse engineering, and WebAssembly modules instrumented live in the browser." %}</td>
-            <td class="strong">{% translate "Reverse engineering, WebAssembly" %}</td>
-        </tr>
-        <tr>
-            <th scope="row">{% translate "AI tooling" %}</th>
-            <td class="muted">{% translate "MCP servers that give language models safe access to real infrastructure while maintaining security." %}</td>
-            <td class="strong">MCP, LLM APIs, Flask</td>
-        </tr>
-        <tr>
-            <th scope="row">{% translate "Infrastructure" %}</th>
-            <td class="muted">{% translate "A two-node Proxmox cluster managed by me and a friend: CTs, VMs, Docker containers, GPU passthrough, Cloudflare tunnels, reverse proxy..." %}</td>
-            <td class="strong">Linux, Docker, Proxmox, {% translate "networking" %}</td>
-        </tr>
-        <tr>
-            <th scope="row">{% translate "Languages" %}</th>
-            <td class="muted">{% translate "French (native) and English (C1)." %}</td>
-            <td class="strong">Python, Git</td>
-        </tr>
-        </tbody>
-    </table>
 </section>
 
 <section id="experience" class="section section-gap" aria-labelledby="exp-h">
-    <div class="rule-head">
-        <h2 id="exp-h">{% translate "Education and experience" %}</h2>
-        <div class="rule" aria-hidden="true"></div>
-    </div>
+    <h2 class="display-2" id="exp-h">{% translate "Education and experience" %}</h2>
+
     <ol class="timeline">
-        <li class="card entry">
+        <li class="entry">
             <div class="when">
                 <span class="when-date">{% translate "2026 to 2031" %}</span>
                 <span class="when-place">Rennes, France</span>
@@ -177,7 +175,7 @@
                 </div>
             </div>
         </li>
-        <li class="card entry">
+        <li class="entry">
             <div class="when">
                 <span class="when-date">2026</span>
                 <span class="when-place">Le Havre, France</span>
@@ -192,6 +190,11 @@
 </section>
 
 <section id="contact" class="contact" aria-labelledby="contact-h">
+    <svg class="letter" aria-hidden="true" width="64" height="48" viewBox="0 0 16 12" fill="currentColor">
+        <path fill-rule="evenodd" d="M1 1h14v1h1v9h-1v1H1v-1H0V2h1z M2 3v7h12V3z"/>
+        <path d="M2 3h2v1h2v1h4V4h2V3h2v2h-2v1h-2v1H6V6H4V5H2z"/>
+        <path fill="#fa9ebb" d="M5 5h2v1h2V5h2v3h-1v1H9v1H7V9H6V8H5z"/>
+    </svg>
     <h2 id="contact-h" class="display-2">{% translate "Let's talk" %}<span class="accent">.</span></h2>
     <p class="intro">{% translate "Internships, projects or a question about something on this page. I usually reply within a day or two." %}</p>
     <div class="actions actions-center">
@@ -203,6 +206,7 @@
 
 <footer class="footer">
     <span>© 2026 Lony Vase</span>
+    <a href="#top" class="back-top" aria-label="{% translate "Back to home" %}">↑</a>
     <span>Rennes, France (<time class="clock">--:--</time> Europe/Paris)</span>
 </footer>
 
