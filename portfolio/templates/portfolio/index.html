@@ -82,31 +82,31 @@
         <a href="{{ github }}" target="_blank" rel="noopener">{% translate "All projects on GitHub" %} →</a>
     </div>
     <div class="cards">
-        <article class="card">
+        <article class="card beaconmcp">
             <img class="scene" src="{% static 'portfolio/img/beacon.png' %}" width="208" height="76" loading="lazy" alt="">
             <div class="card-head">
                 <div class="thumb"><img src="{% static 'portfolio/img/beaconmcp.webp' %}" alt="" width="64" height="64"></div>
-                <div>
-                    <h3>BeaconMCP</h3>
-                    <p class="tags">Python, MCP, Proxmox</p>
-                </div>
+                <h3 id="beaconmcp-title">BeaconMCP</h3>
             </div>
+            <p class="tags"><span>Python</span><span>MCP</span><span>Proxmox</span></p>
             <p class="card-body">{% translate "An MCP server that lets an AI assistant manage Proxmox, SSH hosts and Docker to perform diagnostics or tedious tasks." %}</p>
-            <a href="https://github.com/Showdown76py/BeaconMCP" target="_blank" rel="noopener">{% translate "View GitHub Project" %} →</a>
+            <a href="https://github.com/Showdown76py/BeaconMCP" target="_blank" rel="noopener" aria-describedby="beaconmcp-title">{% translate "View GitHub Project" %}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg>
+            </a>
         </article>
-        <article class="card">
+        <article class="card hush">
             <img class="scene" src="{% static 'portfolio/img/quiet.png' %}" width="208" height="76" loading="lazy" alt="">
             <div class="card-head">
                 <div class="thumb"><img src="{% static 'portfolio/img/hush.webp' %}" alt="" width="64" height="64"></div>
-                <div>
-                    <h3>Hush</h3>
-                    <p class="tags">macOS, audio</p>
-                </div>
+                <h3 id="hush-title">Hush</h3>
             </div>
+            <p class="tags"><span>macOS</span><span>audio</span></p>
             <p class="card-body">{% translate "A menu bar app that uses Apple's built-in echo cancellation on Mac so it can be used in all other applications." %}</p>
-            <a href="https://github.com/Showdown76py/Hush" target="_blank" rel="noopener">{% translate "View GitHub Project" %} →</a>
+            <a href="https://github.com/Showdown76py/Hush" target="_blank" rel="noopener" aria-describedby="hush-title">{% translate "View GitHub Project" %}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg>
+            </a>
         </article>
-        <article class="card">
+        <article class="card homelab">
             <img class="scene" src="{% static 'portfolio/img/cabin.png' %}" width="208" height="76" loading="lazy" alt="">
             <div class="card-head">
                 <div class="thumb" aria-hidden="true">
@@ -118,13 +118,13 @@
                         <path fill="#079782" d="M17 12h2v2h-2zM17 18h2v2h-2z"/>
                     </svg>
                 </div>
-                <div>
-                    <h3>Homelab</h3>
-                    <p class="tags">Proxmox, Linux, {% translate "networking" %}</p>
-                </div>
+                <h3 id="homelab-title">Homelab</h3>
             </div>
+            <p class="tags"><span>Proxmox</span><span>Linux</span><span>{% translate "networking" %}</span></p>
             <p class="card-body">{% translate "Two Proxmox nodes running various services (game panels, bots, VPN routing, self-hosted services)." %}</p>
-            <a href="https://github.com/Showdown76py/lonyvase.dev" target="_blank" rel="noopener">{% translate "This site runs on it" %} →</a>
+            <a href="https://github.com/Showdown76py/lonyvase.dev" target="_blank" rel="noopener" aria-describedby="homelab-title">{% translate "This site runs on it" %}
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg>
+            </a>
         </article>
     </div>
 </section>
