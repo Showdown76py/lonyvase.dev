@@ -8,9 +8,9 @@
 
 :root {
     color-scheme: dark;
-    --bg: #0c0b1c;
-    --horizon: #1c1738;
-    --glow: #7754d836;
+    --bg: #080714;
+    --horizon: #15112c;
+    --glow: #7754d82a;
     --landscape: url('../img/dusk.png');
     --text: #faf8ff;
     --body: #d3cfe6;
@@ -24,7 +24,7 @@
     --border: #41395d;
     --frame: #282342;
     --frame-edge: #8371ae;
-    --stars: 0.8;
+    --stars: 0.72;
     --ambient-base: 0.13;
     --ambient-peak: 0.4;
     --font-body: 'Satoshi', system-ui, sans-serif;
@@ -193,6 +193,7 @@ strong { color: var(--accent); font-weight: 730; }
     image-rendering: pixelated;
     mask-image: linear-gradient(transparent, black 33%);
 }
+[data-theme="dark"] :is(.hero, .footer)::after { opacity: .88; }
 .topbar { position: relative; z-index: 1; }
 #work { padding-top: clamp(3rem, 6vw, 5rem); }
 .hero-text { flex: 1 1 460px; max-width: 40rem; min-width: 0; display: flex; flex-direction: column; }
